@@ -1,0 +1,85 @@
+<h1 class="header-title">🛒 E-Commerce Store</h1>
+
+<!-- Top Bar -->
+<div class="top-bar">
+  <input 
+    type="text" 
+    placeholder="Search products..." 
+    [(ngModel)]="searchText" 
+    (input)="searchProducts()"
+    class="search-box"
+  />
+
+  <button class="add-product-btn" (click)="openAddProduct()">➕ Add Product</button>
+</div>
+
+
+<!-- Product Grid -->
+<div class="product-grid">
+
+  <div class="product-card" *ngFor="let p of filteredProducts">
+    
+    <div class="product-image">
+      <img src="https://via.placeholder.com/250x180.png?text=Product+Image" alt="{{ p.pname }}">
+    </div>
+
+    <div class="product-content">
+      <h3 class="product-title">{{ p.pname }}</h3>
+      <p class="product-description">{{ p.description }}</p>
+
+      <div class="product-price">₹ {{ p.price }}</div>
+      <div class="product-date">Added: {{ p.added }}</div>
+    </div>
+
+    <div class="product-footer">
+      <button class="btn btn-primary" (click)="addToCart(p)">Add to Cart</button>
+      <button class="btn btn-outline">Details</button>
+    </div>
+
+  </div>
+
+</div>
+
+
+
+<!-- Add Product Modal -->
+<!-- Add Product Modal -->
+<div class="modal-backdrop" *ngIf="showAddForm">
+  <div class="modal-box animate-fade-in">
+
+    <h2 class="modal-title">➕ Add New Product</h2>
+
+    <div class="modal-field">
+      <label>Product ID</label>
+      <input type="number" [(ngModel)]="newProduct.id" placeholder="Enter product ID">
+    </div>
+
+    <div class="modal-field">
+      <label>Product Name</label>
+      <input type="text" [(ngModel)]="newProduct.pname" placeholder="Enter product name">
+    </div>
+
+    <div class="modal-field">
+      <label>Description</label>
+      <textarea [(ngModel)]="newProduct.description"
+        placeholder="Write product description..."></textarea>
+    </div>
+
+    <div class="modal-field">
+      <label>Price (₹)</label>
+      <input type="number" [(ngModel)]="newProduct.price" placeholder="Enter price">
+    </div>
+
+    <div class="modal-field">
+      <label>Added Date</label>
+      <input type="date" [(ngModel)]="newProduct.added">
+    </div>
+
+    <div class="modal-actions">
+      <button class="modal-save" (click)="saveProduct()">✔ Save Product</button>
+      <button class="modal-cancel" (click)="closeAddProduct()">✖ Cancel</button>
+    </div>
+
+  </div>
+</div>
+
